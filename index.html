@@ -52,12 +52,13 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/plain.loader.js";
+      var loaderUrl = buildUrl + "/plain.loader.js?v=4beb5ce1ad";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/plain.data.unityweb",
-        frameworkUrl: buildUrl + "/plain.framework.js.unityweb",
-        codeUrl: buildUrl + "/plain.wasm.unityweb",
+        cacheControl: function () { return "immutable"; },
+        dataUrl: buildUrl + "/plain.data.unityweb?v=4beb5ce1ad",
+        frameworkUrl: buildUrl + "/plain.framework.js.unityweb?v=4beb5ce1ad",
+        codeUrl: buildUrl + "/plain.wasm.unityweb?v=4beb5ce1ad",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DopamineDungeon",
         productName: "Dungeon Dive: One More Fever",
