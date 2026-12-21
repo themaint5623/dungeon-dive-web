@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Dungeon Dive: One More Fever</title>
+    <title>Unity Web Player | Dungeon Dive: One More Fever</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -52,17 +52,17 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/plain.loader.js?v=45e00b1599";
+      var loaderUrl = buildUrl + "/plain.loader.js?v=3ba75a174c";
       var config = {
         arguments: [],
         cacheControl: function () { return "immutable"; },
-        dataUrl: buildUrl + "/plain.data.unityweb?v=45e00b1599",
-        frameworkUrl: buildUrl + "/plain.framework.js.unityweb?v=45e00b1599",
-        codeUrl: buildUrl + "/plain.wasm.unityweb?v=45e00b1599",
+        dataUrl: buildUrl + "/plain.data.unityweb?v=3ba75a174c",
+        frameworkUrl: buildUrl + "/plain.framework.js.unityweb?v=3ba75a174c",
+        codeUrl: buildUrl + "/plain.wasm.unityweb?v=3ba75a174c",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DopamineDungeon",
         productName: "Dungeon Dive: One More Fever",
-        productVersion: "1.0",
+        productVersion: "0.0.002",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -105,12 +105,8 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        var ddH = Math.floor(Math.min(window.innerHeight * 0.96, 960));
-        canvas.style.height = ddH + "px";
-        canvas.style.width = Math.floor(ddH * 9 / 19.5) + "px";
-        document.body.style.background = "#000";
-        document.querySelector("#unity-footer").style.display = "none";
-        config.devicePixelRatio = 648 / Math.floor(ddH * 9 / 19.5);
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
