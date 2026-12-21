@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>던전 다이브 : 원 모어 피버</title>
-<meta name="description" content="베고, 터지고, 피버! 코드로 그린 픽셀 생존 액션. 28종 무기, 12 보스, 끝없는 심연.">
+<meta name="description" content="베고, 터지고, 피버! 28종 무기, 12 보스, 끝없는 심연의 픽셀 생존 액션.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="던전 다이브 : 원 모어 피버">
 <meta property="og:description" content="베고, 터지고, 피버!">
@@ -30,7 +30,7 @@
   a { color: inherit; }
   .display { font-family: 'Black Han Sans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif; font-weight: 400; letter-spacing: 0; }
 
-  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  #ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   main, header.nav, footer { position: relative; z-index: 1; }
 
   header.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
@@ -143,7 +143,7 @@
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="ambient" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="assets/icon.png" alt=""><span class="display" data-t="brand"></span></a>
@@ -266,8 +266,8 @@
 const T = {
  ko:{doc:"던전 다이브 : 원 모어 피버", brand:"던전 다이브",
   nav_f:"게임 소개", nav_g:"스크린샷", nav_s:"고객지원", soon:"곧 출시",
-  h1:"베고, 터지고,<br><em>피버!</em>", lead:"끝없이 밀려오는 적을 베고, 한 방에 터뜨리고, 피버로 몰아친다. 코드로 그린 픽셀 생존 액션.",
-  chip:"코드로 그린 픽셀 생존 액션",
+  h1:"베고, 터지고,<br><em>피버!</em>", lead:"끝없이 밀려오는 적을 베고, 한 방에 터뜨리고, 피버로 몰아치는 픽셀 생존 액션.",
+  chip:"베고 터뜨리는 픽셀 생존 액션",
   st1:"무기", st2:"보스", st3:"끝없는 심연", st4:"FEVER",
   f_eye:"How to play", f_title:"베고, 모으고,<br>피버로 쓸어 담기", f_lead:"짧게 한 판, 끝없이 더 깊이. 같은 판은 두 번 오지 않습니다.",
   f1h:"베고 <span class='hl'>터뜨려라</span>", f1p:"끝없이 밀려오는 적을 베고, 한 방에 터뜨린다. 연속으로 베면 피버가 터진다.", f1c1:"생존 액션", f1c2:"군중 격파", f1c3:"피버 타임",
@@ -281,8 +281,8 @@ const T = {
   c2h:"🛡️ 개인정보 · 약관", c2p:"서비스 제공에 필요한 최소한의 데이터만 수집합니다.", c2a1:"개인정보처리방침 →", c2a2:"이용약관 →" },
  en:{doc:"Dungeon Dive: One More Fever", brand:"Dungeon Dive",
   nav_f:"Game", nav_g:"Screenshots", nav_s:"Support", soon:"Coming soon",
-  h1:"Slash. Burst.<br><em>Fever!</em>", lead:"Cut down endless foes, burst them in one hit, ride the fever. A pixel survivor action, all drawn in code.",
-  chip:"A pixel survivor action, drawn in code",
+  h1:"Slash. Burst.<br><em>Fever!</em>", lead:"Cut down endless foes, burst them in one hit, ride the fever. A pixel survivor action.",
+  chip:"A pixel survivor action",
   st1:"weapons", st2:"bosses", st3:"endless abyss", st4:"FEVER",
   f_eye:"How to play", f_title:"Slash, build up,<br>sweep with the fever", f_lead:"One quick run, endlessly deeper. No two runs are the same.",
   f1h:"Slash and <span class='hl'>burst</span>", f1p:"Cut down endless foes and burst them in one hit. Chain your kills and the fever erupts.", f1c1:"survivor action", f1c2:"crowd clear", f1c3:"fever time",
@@ -296,8 +296,8 @@ const T = {
   c2h:"🛡️ Privacy · Terms", c2p:"We collect only the minimum data needed to run the service.", c2a1:"Privacy Policy →", c2a2:"Terms of Service →" },
  ja:{doc:"ダンジョンダイブ：ワンモアフィーバー", brand:"ダンジョンダイブ",
   nav_f:"ゲーム紹介", nav_g:"スクリーンショット", nav_s:"サポート", soon:"近日公開",
-  h1:"斬る、弾ける、<br><em>フィーバー！</em>", lead:"押し寄せる敵を斬り、一撃で弾けさせ、フィーバーで畳みかける。コードで描いたピクセル生存アクション。",
-  chip:"コードで描いたピクセル生存アクション",
+  h1:"斬る、弾ける、<br><em>フィーバー！</em>", lead:"押し寄せる敵を斬り、一撃で弾けさせ、フィーバーで畳みかけるピクセル生存アクション。",
+  chip:"弾けるピクセル生存アクション",
   st1:"武器", st2:"ボス", st3:"果てなき深淵", st4:"FEVER",
   f_eye:"How to play", f_title:"斬って、貯めて、<br>フィーバーで一掃", f_lead:"短く一戦、どこまでも深く。同じ一戦は二度とない。",
   f1h:"斬って<span class='hl'>弾けさせろ</span>", f1p:"押し寄せる敵を斬り、一撃で弾けさせる。連続で斬るとフィーバーが炸裂。", f1c1:"生存アクション", f1c2:"殲滅", f1c3:"フィーバー",
@@ -311,8 +311,8 @@ const T = {
   c2h:"🛡️ プライバシー・規約", c2p:"サービス提供に必要な最小限のデータのみ収集します。", c2a1:"プライバシーポリシー →", c2a2:"利用規約 →" },
  zh:{doc:"地牢深潜：再燃狂热", brand:"地牢深潜",
   nav_f:"游戏介绍", nav_g:"游戏截图", nav_s:"客户支持", soon:"即将推出",
-  h1:"斩！爆！<br><em>狂热！</em>", lead:"斩杀无尽敌潮，一击爆裂，乘着狂热横扫。纯代码绘制的像素生存动作。",
-  chip:"纯代码绘制的像素生存动作",
+  h1:"斩！爆！<br><em>狂热！</em>", lead:"斩杀无尽敌潮，一击爆裂，乘着狂热横扫的像素生存动作。",
+  chip:"斩杀爆裂的像素生存动作",
   st1:"武器", st2:"首领", st3:"无尽深渊", st4:"FEVER",
   f_eye:"How to play", f_title:"斩杀、蓄力、<br>狂热横扫", f_lead:"一局很短，越潜越深。没有两局是相同的。",
   f1h:"斩杀并<span class='hl'>引爆</span>", f1p:"斩杀无尽敌潮，一击爆裂。连斩触发爆裂狂热。", f1c1:"生存动作", f1c2:"群体清场", f1c3:"狂热时刻",
@@ -346,19 +346,62 @@ document.querySelectorAll(".langbar button").forEach(b=> b.addEventListener("cli
   els.forEach(e=>io.observe(e));
   function up(n){ var to=+n.getAttribute('data-count'), t0=null; function st(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/900); n.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(st); } requestAnimationFrame(st); }
 })();
+/* 던전 다이브 앰비언트 (R218): 심연에서 피어오르는 횃불 불티, 떠도는 재, 아래서 번지는 피버빛. 우주/별 없음. */
 (function(){
-  var c=document.getElementById('stars'), x=c.getContext('2d'), w,h,stars=[],shoot=null;
+  var c=document.getElementById('ambient'), x=c.getContext('2d'), w,h,d=1,emb=[],ash=[],t0=0;
   var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){ var d=Math.min(window.devicePixelRatio||1,2); w=c.width=innerWidth*d; h=c.height=innerHeight*d; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
-    stars=[]; var n=Math.round(innerWidth*innerHeight/5600); for(var i=0;i<n;i++) stars.push({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.3+0.3)*d,p:Math.random()*6.28,s:0.5+Math.random()*1.5,hue:Math.random()<0.2?(Math.random()<0.5?330:45):0}); }
-  function frame(t){ x.clearRect(0,0,w,h);
-    for(var i=0;i<stars.length;i++){ var s=stars[i],a=0.3+0.6*(0.5+0.5*Math.sin(s.p+t*0.001*s.s)); x.globalAlpha=a; x.fillStyle=s.hue?'hsl('+s.hue+',100%,72%)':'#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,6.28); x.fill(); }
-    if(!shoot&&Math.random()<0.004) shoot={x:Math.random()*w*0.8,y:Math.random()*h*0.4,l:0};
-    if(shoot){ shoot.l+=0.02; var len=160*(window.devicePixelRatio||1),k=shoot.l; var sx=shoot.x+k*w*0.35,sy=shoot.y+k*w*0.18;
-      var g=x.createLinearGradient(sx,sy,sx-len,sy-len*0.5); g.addColorStop(0,'rgba(255,255,255,0.9)'); g.addColorStop(1,'rgba(255,79,163,0)');
-      x.globalAlpha=Math.max(0,1-k); x.strokeStyle=g; x.lineWidth=2; x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx-len,sy-len*0.5); x.stroke(); if(k>=1)shoot=null; }
-    x.globalAlpha=1; if(!still)requestAnimationFrame(frame); }
-  size(); addEventListener('resize', size); requestAnimationFrame(frame);
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function ember(init){ var edge=Math.random(); var ex = edge<0.34 ? rnd(0,w*0.30) : (edge<0.68 ? rnd(w*0.70,w) : Math.random()*w);
+    return { x:ex, y:init? h*(0.5+Math.random()*0.55) : h+rnd(4,26)*d, r:rnd(0.9,2.3)*d, vy:rnd(14,32)*d, sway:rnd(0.25,0.9), amp:rnd(5,14)*d, ph:Math.random()*6.28, life:0, max:rnd(3.0,6.5), hue:Math.random() }; }
+  function mote(init){ return { x:Math.random()*w, y:init?Math.random()*h:-6*d, r:rnd(0.5,1.3)*d, vy:rnd(4,11)*d, drift:rnd(-5,5)*d, ph:Math.random()*6.28 }; }
+  function size(){ d=Math.min(window.devicePixelRatio||1,2); w=c.width=innerWidth*d; h=c.height=innerHeight*d; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+    var ne=Math.max(14,Math.round(innerWidth*innerHeight/15000)); emb=[]; for(var i=0;i<ne;i++) emb.push(ember(true));
+    var na=Math.max(4,Math.round(innerWidth*innerHeight/48000)); ash=[]; for(var j=0;j<na;j++) ash.push(mote(true)); }
+  function draw(t){ if(!t0)t0=t; var dt=Math.min(0.05,(t-t0)/1000); t0=t;
+    x.clearRect(0,0,w,h);
+    /* 심연의 피버빛: 아래서 천천히 맥동하며 올라오는 핑크/보랏빛 */
+    var pg=0.12+0.05*Math.sin(t*0.00055);
+    var g0=x.createRadialGradient(w*0.5,h*1.06,0,w*0.5,h*1.06,h*0.95);
+    g0.addColorStop(0,'rgba(255,79,163,'+pg+')'); g0.addColorStop(0.45,'rgba(122,46,230,'+(pg*0.42)+')'); g0.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g0; x.fillRect(0,0,w,h);
+    /* 가장자리를 어둡게(돌벽/심연 느낌), 글이 또렷하도록 */
+    var vg=x.createRadialGradient(w*0.5,h*0.42,h*0.25,w*0.5,h*0.5,h*0.92);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(8,4,12,0.55)');
+    x.fillStyle=vg; x.fillRect(0,0,w,h);
+    /* 불티: 가산 혼합으로 타오르듯 */
+    x.globalCompositeOperation='lighter';
+    /* 돌벽의 횃불: 하단 양쪽에서 은은히 깜빡이는 불빛 */
+    var torch=[[w*0.07,h*0.9,0],[w*0.93,h*0.9,2.1]];
+    for(var ti=0;ti<2;ti++){ var tx=torch[ti][0],ty=torch[ti][1],fk=0.78+0.22*Math.sin(t*0.013+torch[ti][2])+0.06*Math.sin(t*0.047+torch[ti][2]);
+      var tr=h*0.46*fk, tgr=x.createRadialGradient(tx,ty,0,tx,ty,tr);
+      tgr.addColorStop(0,'rgba(255,150,60,'+(0.16*fk)+')'); tgr.addColorStop(0.5,'rgba(255,100,50,'+(0.06*fk)+')'); tgr.addColorStop(1,'rgba(255,90,40,0)');
+      x.globalAlpha=1; x.fillStyle=tgr; x.beginPath(); x.arc(tx,ty,tr,0,6.28); x.fill(); }
+    for(var i=0;i<emb.length;i++){ var e=emb[i]; e.life+=dt; e.y-=e.vy*dt; e.ph+=dt*e.sway;
+      if(e.y< -12*d || e.life>e.max){ emb[i]=ember(false); continue; }
+      var k=e.life/e.max, fade=Math.sin(Math.min(1,k)*3.14159), flick=0.55+0.45*Math.sin(e.ph*3+t*0.006);
+      var top=Math.min(1,Math.max(0,(e.y/h-0.12)/0.3));  /* 위로 갈수록(화면 상단) 사그라듦 */
+      var a=fade*flick*top;
+      var col=e.hue<0.5?[255,209,102]:(e.hue<0.82?[255,138,66]:[255,96,170]);
+      var px=e.x+Math.sin(e.ph)*e.amp, py=e.y, rr=e.r*(1.0+0.25*Math.sin(t*0.009+e.ph));
+      /* 상승하는 불꽃 꼬리 */
+      var tl=rr*7*(0.6+0.4*flick), tg=x.createLinearGradient(px,py,px,py+tl);
+      tg.addColorStop(0,'rgba('+col[0]+','+col[1]+','+col[2]+','+(a*0.5)+')'); tg.addColorStop(1,'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
+      x.globalAlpha=1; x.strokeStyle=tg; x.lineWidth=Math.max(1,rr*0.9); x.lineCap='round'; x.beginPath(); x.moveTo(px,py); x.lineTo(px,py+tl); x.stroke();
+      /* 불티 글로우 + 심지 */
+      var gg=x.createRadialGradient(px,py,0,px,py,rr*3.2);
+      gg.addColorStop(0,'rgba('+col[0]+','+col[1]+','+col[2]+',1)'); gg.addColorStop(0.5,'rgba('+col[0]+','+col[1]+','+col[2]+',0.5)'); gg.addColorStop(1,'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
+      x.globalAlpha=a*0.9; x.fillStyle=gg; x.beginPath(); x.arc(px,py,rr*3.2,0,6.28); x.fill();
+      x.globalAlpha=a; x.fillStyle='rgba(255,'+(col[1]<180?210:col[1])+','+(col[2]<150?170:col[2])+',1)'; x.beginPath(); x.arc(px,py,Math.max(0.6*d,rr*0.5),0,6.28); x.fill();
+    }
+    x.globalCompositeOperation='source-over';
+    /* 재/먼지: 차갑고 희미하게 천천히 내려앉음 */
+    for(var j=0;j<ash.length;j++){ var m=ash[j]; m.y+=m.vy*dt; m.x+=m.drift*dt; m.ph+=dt;
+      if(m.y>h+8*d){ ash[j]=mote(false); continue; }
+      x.globalAlpha=0.10+0.07*(0.5+0.5*Math.sin(m.ph*1.5)); x.fillStyle='#b79ac2'; x.beginPath(); x.arc(m.x,m.y,m.r,0,6.28); x.fill();
+    }
+    x.globalAlpha=1; if(!still)requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size); requestAnimationFrame(draw);
 })();
 </script>
 </body>
