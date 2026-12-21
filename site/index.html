@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>던전 다이브 : 원 모어 피버</title>
+<meta name="description" content="베고, 터지고, 피버! 코드로 그린 픽셀 생존 액션. 웹에서 바로 플레이.">
+<meta property="og:title" content="던전 다이브 : 원 모어 피버">
+<meta property="og:description" content="베고, 터지고, 피버!">
+<meta property="og:image" content="assets/shots/ko/1.jpg">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root { --bg:#120914; --bg2:#1b0f20; --card:#241430; --line:#3d2350; --text:#fbeef6; --mut:#c6a9cf; --pink:#ff4fa3; --pink2:#ff86c2; --gold:#ffd166; --gold2:#ffb020; }
+  * { box-sizing:border-box }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif; }
+  a { color:inherit }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px }
+  .langbar { position:absolute; top:16px; right:20px; display:flex; gap:6px; z-index:5 }
+  .langbar button { background:rgba(0,0,0,.35); border:1px solid var(--line); color:var(--mut); border-radius:999px; padding:5px 12px; font-size:13px; font-weight:700; cursor:pointer; letter-spacing:.04em }
+  .langbar button.on { background:linear-gradient(180deg,var(--pink),#d62f86); color:#fff; border-color:transparent }
+  header.hero { position:relative; overflow:hidden; padding:64px 0 68px; background:
+      radial-gradient(1100px 480px at 72% -10%, rgba(255,79,163,.30), transparent 60%),
+      radial-gradient(900px 600px at -10% 120%, rgba(123,46,230,.32), transparent 60%), var(--bg); }
+  .hero .grid { display:grid; grid-template-columns: 1fr 1.1fr; gap:40px; align-items:center }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:18px }
+  .brand img { width:72px; height:72px; border-radius:18px; box-shadow:0 6px 20px rgba(0,0,0,.5) }
+  .logo { width:min(400px, 100%); display:block; filter: drop-shadow(0 8px 20px rgba(255,79,163,.35)); }
+  h1 { font-size:clamp(24px, 3.6vw, 36px); line-height:1.25; margin:16px 0 10px; letter-spacing:-.01em }
+  h1 em { font-style:normal; color:var(--pink2) }
+  .lead { color:var(--mut); font-size:17px; margin:0 0 26px; max-width:500px }
+  .cta { display:flex; flex-wrap:wrap; gap:14px; align-items:center }
+  .play { display:inline-flex; align-items:center; gap:12px; background:linear-gradient(180deg,var(--pink),#d62f86); border:none; border-radius:14px; padding:13px 26px; text-decoration:none; color:#fff; font-weight:800; font-size:19px; line-height:1.1; box-shadow:0 8px 22px rgba(255,79,163,.35) }
+  .play:hover { filter:brightness(1.08) }
+  .play svg { width:22px; height:22px }
+  .soon { display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--mut); border:1px solid var(--line); border-radius:14px; padding:12px 20px; background:rgba(0,0,0,.2) }
+  .soon b { color:var(--text); font-weight:700 }
+  .shot-main { border-radius:18px; border:3px solid #3d2350; box-shadow:0 20px 60px rgba(0,0,0,.6); width:min(300px,100%); display:block; margin:0 auto; transform:rotate(1.4deg) }
+  section { padding:60px 0 }
+  section h2 { font-size:27px; margin:0 0 6px }
+  section .sub { color:var(--mut); margin:0 0 26px }
+  .features { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px }
+  .f { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px }
+  .f b { display:block; font-size:16.5px; margin:10px 0 4px }
+  .f p { margin:0; color:var(--mut); font-size:14px }
+  .f .ic { font-size:28px }
+  .band { background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line) }
+  .gallery { display:grid; grid-auto-flow:column; grid-auto-columns:min(62%, 300px); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px }
+  .gallery figure { margin:0; scroll-snap-align:start }
+  .gallery img { width:100%; border-radius:14px; border:2px solid var(--line); display:block }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; counter-reset:s }
+  .steps div { padding-left:52px; position:relative }
+  .steps div::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:2px; width:38px; height:38px; border-radius:12px; background:linear-gradient(180deg, var(--pink), #d62f86); color:#fff; font-weight:800; display:grid; place-items:center }
+  .steps b { display:block }
+  .steps p { margin:2px 0 0; color:var(--mut); font-size:14px }
+  footer { padding:36px 0 48px; color:var(--mut); font-size:14px }
+  footer .links { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:10px }
+  footer a { color:var(--pink2); text-decoration:none } footer a:hover { text-decoration:underline }
+  @media (max-width:860px) {
+    .hero .grid { grid-template-columns:1fr } .shot-main { transform:none }
+    .features { grid-template-columns:repeat(2, 1fr) } .steps { grid-template-columns:1fr }
+  }
+  @media (max-width:480px) { .features { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<div class="langbar">
+  <button data-lang="ko">한국어</button>
+  <button data-lang="en">EN</button>
+  <button data-lang="ja">日本語</button>
+  <button data-lang="zh">中文</button>
+</div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="brand"><img src="assets/icon.png" alt=""><img class="logo" id="logo" src="assets/logo_ko.png" alt=""></div>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta">
+        <a class="play" id="playbtn" href="https://themaint5623.github.io/dungeon-dive-web/" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg><span data-t="play"></span></a>
+        <span class="soon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34d399" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#60a5fa" d="M16.8 8.6 13.4 12 3.6 2.2c.2-.1.5-.1.8 0z"/><path fill="#f87171" d="m16.8 15.4-12.4 6.4c-.3.1-.6.1-.8 0l9.8-9.8z"/><path fill="#fbbf24" d="m20.4 10.5-3.6-1.9L13.4 12l3.4 3.4 3.6-1.9c.9-.5.9-1.8 0-3z"/></svg><b>Google Play</b><span data-t="soon"></span></span>
+      </div>
+    </div>
+    <img class="shot-main" id="hero-shot" src="assets/shots/ko/1.jpg" alt="">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="f_title"></h2>
+    <p class="sub" data-t="f_sub"></p>
+    <div class="features">
+      <div class="f"><div class="ic">⚔️</div><b data-t="f1b"></b><p data-t="f1p"></p></div>
+      <div class="f"><div class="ic">🗡️</div><b data-t="f2b"></b><p data-t="f2p"></p></div>
+      <div class="f"><div class="ic">💀</div><b data-t="f3b"></b><p data-t="f3p"></p></div>
+      <div class="f"><div class="ic">🔥</div><b data-t="f4b"></b><p data-t="f4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-t="s_title"></h2>
+    <p class="sub" data-t="s_sub"></p>
+    <div class="gallery" id="gallery">
+      <figure><img loading="lazy" data-n="1" src="assets/shots/ko/1.jpg" alt=""></figure>
+      <figure><img loading="lazy" data-n="2" src="assets/shots/ko/2.jpg" alt=""></figure>
+      <figure><img loading="lazy" data-n="3" src="assets/shots/ko/3.jpg" alt=""></figure>
+      <figure><img loading="lazy" data-n="4" src="assets/shots/ko/4.jpg" alt=""></figure>
+      <figure><img loading="lazy" data-n="5" src="assets/shots/ko/5.jpg" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-t="h_title"></h2>
+    <p class="sub" data-t="h_sub"></p>
+    <div class="steps">
+      <div><b data-t="h1b"></b><p data-t="h1p"></p></div>
+      <div><b data-t="h2b"></b><p data-t="h2p"></p></div>
+      <div><b data-t="h3b"></b><p data-t="h3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://themaint5623.github.io/dungeon-dive-web/" rel="noopener" data-t="l_play"></a>
+      <a href="https://themaint5623.github.io/dungeon-dive-web/privacy/" data-t="l_priv"></a>
+      <a href="https://themaint5623.github.io/dungeon-dive-web/terms/" data-t="l_terms"></a>
+      <a href="mailto:yoosain9597@gmail.com" data-t="l_contact"></a>
+    </div>
+    <div>© 2026 던전 다이브 : 원 모어 피버</div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  ko: { doc:"던전 다이브 : 원 모어 피버",
+    h1:"베고, 터지고, <em>피버!</em>", lead:"끝없이 밀려오는 적을 베고, 한 방에 터뜨리고, 피버로 몰아친다. 코드로 그린 픽셀 생존 액션.",
+    play:"웹에서 플레이", soon:"곧 출시",
+    f_title:"이런 게임이에요", f_sub:"짧게 한 판, 끝없이 더 깊이.",
+    f1b:"28종 무기", f1p:"검부터 용의 숨결까지, 저마다 다른 한 방.",
+    f2b:"매판 다른 빌드", f2p:"카드로 무기와 능력을 조합해 나만의 빌드.",
+    f3b:"12 보스 · 심연", f3p:"보스를 넘고, 끝없는 심연으로 더 깊이.",
+    f4b:"FEVER", f4p:"연속으로 베면 터지는 피버 한 방.",
+    s_title:"스크린샷", s_sub:"옆으로 넘겨 보세요.",
+    h_title:"바로 시작", h_sub:"설치 없이, 웹에서 1분이면 첫 던전.",
+    h1b:"웹에서 열기", h1p:"설치 없이 브라우저에서 바로 플레이.",
+    h2b:"무기 고르기", h2p:"원하는 무기를 들고 던전으로.",
+    h3b:"피버 터뜨리기", h3p:"베고, 모으고, 피버로 쓸어 담기!",
+    l_play:"웹에서 플레이", l_priv:"개인정보처리방침", l_terms:"이용약관", l_contact:"문의하기" },
+  en: { doc:"Dungeon Dive: One More Fever",
+    h1:"Slash. Burst. <em>Fever!</em>", lead:"Cut down endless foes, burst them in one hit, ride the fever. A pixel survivor action, all drawn in code.",
+    play:"Play on web", soon:"Coming soon",
+    f_title:"What it is", f_sub:"One quick run, endlessly deeper.",
+    f1b:"28 weapons", f1p:"Sword to dragon's breath, each its own strike.",
+    f2b:"A new build each run", f2p:"Mix weapons and powers with cards.",
+    f3b:"12 bosses · the abyss", f3p:"Beat the boss, dive deeper into the endless abyss.",
+    f4b:"FEVER", f4p:"Chain your kills and the fever erupts.",
+    s_title:"Screenshots", s_sub:"Swipe to see more.",
+    h_title:"Jump right in", h_sub:"No install. First dungeon in a minute, on the web.",
+    h1b:"Open on web", h1p:"Play straight in the browser, no install.",
+    h2b:"Pick a weapon", h2p:"Take your weapon into the dungeon.",
+    h3b:"Pop the fever", h3p:"Slash, build up, sweep with the fever!",
+    l_play:"Play on web", l_priv:"Privacy Policy", l_terms:"Terms", l_contact:"Contact" },
+  ja: { doc:"ダンジョンダイブ：ワンモアフィーバー",
+    h1:"斬る、弾ける、<em>フィーバー！</em>", lead:"押し寄せる敵を斬り、一撃で弾けさせ、フィーバーで畳みかける。コードで描いたピクセル生存アクション。",
+    play:"ウェブでプレイ", soon:"近日公開",
+    f_title:"こんなゲーム", f_sub:"短く一戦、どこまでも深く。",
+    f1b:"28種の武器", f1p:"剣から竜の息吹まで、それぞれの一撃。",
+    f2b:"毎回ちがうビルド", f2p:"カードで武器と能力を組み合わせる。",
+    f3b:"12体のボス・深淵", f3p:"ボスを越え、果てなき深淵へ。",
+    f4b:"FEVER", f4p:"連続で斬ると弾けるフィーバー。",
+    s_title:"スクリーンショット", s_sub:"横にスワイプ。",
+    h_title:"すぐ始める", h_sub:"インストール不要。ウェブで1分、最初のダンジョン。",
+    h1b:"ウェブで開く", h1p:"ブラウザでそのままプレイ、インストール不要。",
+    h2b:"武器を選ぶ", h2p:"好きな武器でダンジョンへ。",
+    h3b:"フィーバー", h3p:"斬って、貯めて、フィーバーで一掃！",
+    l_play:"ウェブでプレイ", l_priv:"プライバシーポリシー", l_terms:"利用規約", l_contact:"お問い合わせ" },
+  zh: { doc:"地牢深潜：再燃狂热",
+    h1:"斩！爆！<em>狂热！</em>", lead:"斩杀无尽敌潮，一击爆裂，乘着狂热横扫。纯代码绘制的像素生存动作。",
+    play:"网页畅玩", soon:"即将推出",
+    f_title:"这是什么游戏", f_sub:"一局很短，越潜越深。",
+    f1b:"28种武器", f1p:"从利剑到龙息，各有一击。",
+    f2b:"每局不同构筑", f2p:"用卡牌组合武器与能力。",
+    f3b:"12个首领·深渊", f3p:"击败首领，潜入无尽深渊。",
+    f4b:"FEVER", f4p:"连斩触发爆裂狂热。",
+    s_title:"游戏截图", s_sub:"左右滑动查看。",
+    h_title:"立即开玩", h_sub:"无需安装，网页一分钟进入第一层地牢。",
+    h1b:"网页打开", h1p:"浏览器直接畅玩，无需安装。",
+    h2b:"选择武器", h2p:"带上心仪的武器进入地牢。",
+    h3b:"引爆狂热", h3p:"斩杀、蓄力、狂热横扫！",
+    l_play:"网页畅玩", l_priv:"隐私政策", l_terms:"服务条款", l_contact:"联系我们" }
+};
+function setLang(l){
+  const d = T[l] || T.ko;
+  document.documentElement.lang = l;
+  document.title = d.doc;
+  document.querySelectorAll("[data-t]").forEach(e=>{ const k=e.getAttribute("data-t"); if(d[k]!=null) e.innerHTML=d[k]; });
+  document.getElementById("logo").src = "assets/logo_"+l+".png";
+  document.getElementById("hero-shot").src = "assets/shots/"+l+"/1.jpg";
+  document.querySelectorAll("#gallery img").forEach(img=>{ img.src = "assets/shots/"+l+"/"+img.getAttribute("data-n")+".jpg"; });
+  document.querySelectorAll(".langbar button").forEach(b=>b.classList.toggle("on", b.getAttribute("data-lang")===l));
+  try{ localStorage.setItem("dd_lang", l); }catch(e){}
+}
+document.querySelectorAll(".langbar button").forEach(b=> b.addEventListener("click", ()=> setLang(b.getAttribute("data-lang"))));
+(function(){
+  let l = "ko";
+  try{ l = localStorage.getItem("dd_lang") || (navigator.language||"ko").slice(0,2); }catch(e){}
+  if(!T[l]) l = "ko";
+  setLang(l);
+})();
+</script>
+</body>
+</html>
