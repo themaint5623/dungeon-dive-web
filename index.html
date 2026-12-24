@@ -104,9 +104,19 @@
 
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // DD upright
+        var box = document.querySelector("#unity-container"), key = document.querySelector("#unity-fullscreen-button");
+        document.documentElement.style.cssText = document.body.style.cssText = "margin:0;height:100%;overflow:hidden;background:#07060c";
+        document.querySelector("#unity-footer").style.display = "none"; box.appendChild(key);
+        box.className = ""; box.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;background:#07060c";
+        key.style.cssText = "position:absolute;right:8px;bottom:8px;opacity:.6;z-index:2";
+        window.ddFit = function () {
+          var h = window.innerHeight, w = Math.min(window.innerWidth, Math.floor(h * 9 / 16)); h = Math.min(h, Math.floor(w * 16 / 9));
+          canvas.style.cssText = "position:absolute;width:" + w + "px;height:" + h + "px;left:" + Math.floor((window.innerWidth - w) / 2) + "px;top:" + Math.floor((window.innerHeight - h) / 2) + "px";
+          var d = Math.min(window.devicePixelRatio || 1, 648 / w); config.devicePixelRatio = d; if (window.ddGame && ddGame.Module) ddGame.Module.devicePixelRatio = d;
+          key.style.display = document.fullscreenElement ? "none" : "block";
+        };
+        ddFit(); window.addEventListener("resize", ddFit); document.addEventListener("fullscreenchange", ddFit);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
@@ -116,10 +126,10 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
+              }).then((unityInstance) => { window.ddGame = unityInstance; if (window.ddFit) ddFit();
                 document.querySelector("#unity-loading-bar").style.display = "none";
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
+                  if (window.ddFit) document.querySelector("#unity-container").requestFullscreen(); else unityInstance.SetFullscreen(1);
                 };
 
               }).catch((message) => {
