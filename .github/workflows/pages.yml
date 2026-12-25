@@ -1,5 +1,5 @@
-# .github/workflows/pages.yml of themaint5623/dungeon-dive-web (R262): Pages by our own workflow, so that a hiccup on GitHub's side is tried
-# again instead of failing (and mailing). One deployment at a time; a newer push waits for the one under way. Kept here, put there by webpush.sh.
+# .github/workflows/pages.yml of themaint5623/dungeondive and dungeon-dive-web (R262): Pages by our own workflow, so that a hiccup on GitHub's side is tried
+# again instead of failing (and mailing). One deployment at a time; a newer push waits for the one under way. Kept here too (tools/ddfx/pages.yml of the game).
 name: pages
 on:
   push: { branches: [main] }
